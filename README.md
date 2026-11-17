@@ -1,5 +1,3 @@
-<div align="center">
-
 # 📊 Excel Report Automation
 ### Superstore MIS Dashboard
 
@@ -12,9 +10,7 @@
 ![Pytest](https://img.shields.io/badge/Pytest-6%20tests-0A9EDC?logo=pytest&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)
 
-[Overview](#-overview) · [Impact](#-project-impact) · [How it works](#-how-it-works) · [Workbook](#-workbook-contents) · [Quickstart](#-quickstart) · [Scheduling](#-scheduling) · [VBA](#-vba-integration) · [Tests](#-tests)
-
-</div>
+[Overview](#-overview) · [Impact](#-project-impact) · [How it works](#-how-it-works) · [Workbook](#-workbook-contents) · [Quickstart](#-quickstart) · [Scheduling](#-scheduling) · [VBA](#-vba-integration) · [Logging](#-logging--failure-alerts) · [Tests](#-tests)
 
 ---
 
@@ -28,18 +24,19 @@ This project automates the whole process. The estimated manual effort is **3.5 a
 
 ### What it does
 
-- Loads and validates **9,994 Superstore sales records** (2014–2017)
-- Cleans the data: missing values, duplicates, invalid dates
-- Calculates KPIs: sales, profit, profit margin, order volume, average order value (AOV)
-- Builds category, subcategory, region, state, monthly, and yearly analysis
+- Loads and validates **9,994 Superstore sales records** (2014–2017).
+- Cleans the data: missing values, duplicates, invalid dates.
+- Calculates KPIs: sales, profit, profit margin, order volume, average order value (AOV).
+- Builds category, subcategory, region, state, monthly, and yearly analysis.
 - Creates an Excel workbook with:
   - **8 worksheets**
   - **6 KPI cards**
   - **4 charts**
-  - conditional formatting, AutoFilters, and print-ready layouts
-- Detects the latest reporting month in the input data
-- Includes a **VBA control panel** to pick a month and start the report
-- Runs on a schedule with **Windows Task Scheduler**
+  - Conditional formatting, AutoFilters, and print-ready layouts.
+- Detects the latest reporting month in the input data.
+- Includes a **VBA control panel** to pick a month and start the report.
+- Runs on a schedule with **Windows Task Scheduler**.
+- Maintains timestamped execution logs and failure alerts.
 
 ---
 
@@ -55,8 +52,6 @@ This project automates the whole process. The estimated manual effort is **3.5 a
 
 <details>
 <summary><b>📏 Measurement notes (click to expand)</b></summary>
-
-<br>
 
 - The **3.5 hours (210 minutes)** manual baseline is an **estimate**. It was not timed with a stopwatch on a real company process.
 - The **2.71 seconds** runtime was **measured** on the development machine during a successful run of `python run_monthly_report.py`. Runtime will change with hardware, data size, and workload.
@@ -129,14 +124,14 @@ reports/Superstore_MIS_YYYY-MM.xlsx
 
 ## 🚀 Quickstart
 
-**1. Clone the repository**
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/satyam-katara/excel-report-automation.git
 cd excel-report-automation
 ```
 
-**2. Create and activate a virtual environment (Windows PowerShell)**
+### 2. Create and activate a virtual environment (Windows PowerShell)
 
 ```powershell
 python -m venv .venv
@@ -146,8 +141,6 @@ python -m venv .venv
 <details>
 <summary>PowerShell blocks the activation script?</summary>
 
-<br>
-
 Use Command Prompt instead:
 
 ```cmd
@@ -156,19 +149,21 @@ Use Command Prompt instead:
 
 </details>
 
-**3. Install dependencies**
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-**4. Generate the report**
+### 4. Generate the report
 
 ```bash
 python run_monthly_report.py
 ```
 
-The workbook is saved in the `reports/` folder as `Superstore_MIS_YYYY-MM.xlsx`.
+The workbook is saved in the `reports/` folder as:
+
+`Superstore_MIS_YYYY-MM.xlsx`
 
 ---
 
@@ -185,58 +180,140 @@ The project is set up with these Windows Task Scheduler settings:
 
 **Before you rely on it:**
 
-- The computer must be on, or set to wake for the task
-- The task must be enabled
-- The task must use the project's virtual environment and the correct working directory
-- The input CSV must be refreshed separately when new data arrives
+- The computer must be on, or set to wake for the task.
+- The task must be enabled.
+- The task must use the correct Python environment and working directory.
+- The input CSV must be refreshed separately when new data arrives.
 
 ---
 
-## 🧩 VBA Integration
+## VBA Integration
 
 The `vba/` folder holds the macro source and the control panel workbook:
 
-- `GenerateReport.bas` — VBA macro source
-- `Superstore_MIS_Automation.xlsm` — macro-enabled control panel workbook
+- `GenerateReport.bas` — VBA macro source.
+- `Superstore_MIS_Automation.xlsm` — macro-enabled control panel workbook.
 
 The control panel reads the reporting month from `MIS Control Panel!B8` and starts the Python report process. Python and the project dependencies must be installed on the machine that runs the macro.
 
 ---
 
-## ✅ Tests
+## 📝 Logging & Failure Alerts
 
-Run the tests from the project root:
+The project includes a logging and failure-alert system to make automated report execution easier to monitor and troubleshoot.
 
-```bash
-pytest -v
+### Logging
+
+- Each execution creates a timestamped log file in `logs/`.
+- Log filename format: `mis_report_YYYY-MM-DD_HH-MM-SS.log`.
+- Log entries follow the format: `timestamp | LEVEL | message`.
+- Logs are written to both the console and the log file.
+- The monthly runner and its Python report subprocess share the same run log.
+
+### Failure alerts
+
+- If a report run fails, the runner records the exception and traceback.
+- An alert file is generated in `logs/` using the format `ALERT_YYYY-MM-DD_HH-MM-SS.txt`.
+- The alert includes the execution time, error details, and traceback context.
+- The runner exits with status code **1** when execution fails.
+
+### Log file examples
+
+```text
+logs/
+├── mis_report_2026-11-17_09-06-03.log
+├── ALERT_2026-11-17_09-06-51.txt
+└── ALERT_2026-11-17_09-08-15.txt
 ```
 
-There are **6 tests** covering the data loader, the cleaning logic, and the report metrics. Run them locally to confirm they pass before you publish changes.
+Generated `.log` and `.txt` log files are excluded from Git using `.gitignore`.
 
 ---
 
-## 🗂️ Project Structure
+## 🧪 Tests
+
+Run the test suite from the project root:
+
+```bash
+python -m pytest tests/ -v
+```
+
+### Test coverage
+
+| Test | Description |
+|---|---|
+| `test_dataset_loading` | Validates dataset loading |
+| `test_data_cleaning` | Checks data cleaning |
+| `test_kpi_calculations` | Validates KPI calculations |
+| `test_category_analysis` | Checks category-level analysis |
+| `test_other_analysis_totals` | Validates other analysis totals |
+| `test_excel_report` | Checks Excel report generation |
+
+**Latest verification:** All 6 tests passed.
+
+```text
+======================== 6 passed ========================
+```
+
+### Failure-alert verification
+
+The missing-dataset scenario was tested by temporarily renaming the input CSV.
+
+Verified results:
+
+- Missing dataset correctly detected.
+- Error and traceback recorded.
+- `ALERT_*.txt` file generated.
+- Process exited with status code `1`.
+- Original dataset restored successfully.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Python** — automation and data processing
+- **Pandas** — data loading, cleaning, and transformation
+- **NumPy** — numerical operations
+- **OpenPyXL** — Excel workbook creation and formatting
+- **Matplotlib / Seaborn** — visualizations
+- **VBA** — Excel control panel integration
+- **Pytest** — automated testing
+- **Windows Task Scheduler** — scheduled execution
+
+---
+
+## 📁 Project Structure
 
 ```text
 excel-report-automation/
+│
 ├── Data/
 │   └── Sample - Superstore.csv
-├── logs/
-├── reports/                      # Generated workbooks (git-ignored)
+│
+├── reports/
+│
 ├── screenshots/
 │   └── executive_dashboard.png
+│
 ├── src/
-│   ├── main.py                   # Pipeline orchestration
-│   ├── data_loader.py            # CSV loading, schema and date checks
-│   ├── data_cleaning.py          # Cleaning and validation
-│   ├── report_metrics.py         # KPI and breakdown calculations
-│   ├── excel_formatter.py        # Workbook, dashboard, charts, formatting
-│   └── inspect_data.ipynb        # Data exploration notebook
-├── tests/                        # Pytest suite
+│   ├── logger.py
+│   ├── data_loader.py
+│   ├── data_cleaning.py
+│   ├── report_metrics.py
+│   ├── excel_formatter.py
+│   ├── main.py
+│   └── inspect_data.ipynb
+│
+├── tests/
+│   └── test_report.py
+│
 ├── vba/
-│   ├── GenerateReport.bas        # Control panel macro source
+│   ├── GenerateReport.bas
 │   └── Superstore_MIS_Automation.xlsm
-├── run_monthly_report.py         # Month-aware entry point
+│
+├── logs/
+│
+├── run_monthly_report.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -244,32 +321,17 @@ excel-report-automation/
 
 ---
 
-## 🛠️ Technology Stack
-
-| Area | Tools |
-|---|---|
-| Language | Python |
-| Data processing | Pandas, NumPy |
-| Excel generation | OpenPyXL |
-| Visualization | Matplotlib, Seaborn |
-| Excel automation | VBA |
-| Scheduling | Windows Task Scheduler |
-| Testing | Pytest |
-
----
-
-## 🔮 Possible Future Enhancements
-
-- [ ] Send generated reports by email automatically
-- [ ] Budget-versus-actual analysis when budget data is available
-- [ ] Native Excel slicers for interactive dashboard filtering
-- [ ] Automatic ingestion of refreshed source data
-
----
-
-## 👤 Author
+## 👨‍💻 Author
 
 **Satyam Katara**
-B.Tech, Computer Science and Engineering (Data Science), 2027
 
-[![GitHub](https://img.shields.io/badge/GitHub-satyam--katara-181717?logo=github&logoColor=white)](https://github.com/satyam-katara)
+B.Tech Computer Science & Engineering — Data Science
+
+Interested in Data Analytics, Python Automation, Business Intelligence, and Data Science.
+
+- GitHub: [satyam-katara](https://github.com/satyam-katara)
+- Project Repository: [Excel Report Automation](https://github.com/satyam-katara/excel-report-automation)
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!

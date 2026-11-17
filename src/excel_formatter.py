@@ -1,5 +1,8 @@
+import logging
 import pandas as pd
 from pathlib import Path
+
+logger = logging.getLogger("mis_report")
 
 from openpyxl import load_workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -575,9 +578,9 @@ def export_report(
 
     wb.save(output_path)
 
-    print("Excel MIS report generated successfully!")
-    print("File:", output_path)
-    print("Selected Month:", selected_month)
-    print("Sheets:", len(wb.sheetnames))
+    logger.info("Excel MIS report generated successfully")
+    logger.info("Workbook path: %s", output_path)
+    logger.info("Selected month: %s", selected_month)
+    logger.info("Sheets generated: %s", len(wb.sheetnames))
 
     return output_path

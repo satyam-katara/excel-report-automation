@@ -1,6 +1,9 @@
 
 from pathlib import Path
+import logging
 import pandas as pd
+
+logger = logging.getLogger("mis_report")
 
 
 # Required columns for our MIS report
@@ -67,8 +70,6 @@ def load_data(file_path):
             errors="coerce"
         )
 
-    print("Dataset loaded successfully!")
-    print(f"Records: {len(df)}")
-    print(f"Columns: {len(df.columns)}")
+    logger.info("Dataset loaded successfully: %s records, %s columns", len(df), len(df.columns))
 
     return df

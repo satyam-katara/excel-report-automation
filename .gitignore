@@ -5,3 +5,14 @@ __pycache__/
 .ipynb_checkpoints/
 reports/*.xlsx
 logs/*.log
+logs/*.txt
+
+# Temporary automation update files
+apply_logging_update.py
+
+# Exported HTML files
+Excel Report Automation.html
+Excel Report Automation_files/
+
+# Duplicate Excel export
+vba/*.xlsm.xlsx

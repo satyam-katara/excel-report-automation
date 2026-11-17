@@ -1,5 +1,8 @@
 
+import logging
 import pandas as pd
+
+logger = logging.getLogger("mis_report")
 
 
 def clean_data(df):
@@ -11,7 +14,7 @@ def clean_data(df):
     # Work on a copy to preserve original data
     df = df.copy()
 
-    print("Starting data validation...")
+    logger.info("Starting data validation...")
 
     # 1. Check missing values
     missing_values = df.isnull().sum().sum()
@@ -28,14 +31,18 @@ def clean_data(df):
     invalid_quantity = (df["Quantity"] <= 0).sum()
 
     # Display validation results
-    print("\nDATA QUALITY SUMMARY")
-    print("=" * 35)
-    print("Missing Values:", missing_values)
-    print("Duplicate Rows:", duplicate_rows)
-    print("Invalid Order Dates:", invalid_order_dates)
-    print("Invalid Ship Dates:", invalid_ship_dates)
-    print("Invalid Sales:", invalid_sales)
-    print("Invalid Quantity:", invalid_quantity)
+    logger.info(
+        "DATA QUALITY SUMMARY | missing: %s | duplicates: %s | "
+        "invalid order dates: %s | invalid ship dates: %s | "
+        "invalid sales: %s | invalid quantity: %s",
+        missing_values, duplicate_rows, invalid_order_dates,
+        invalid_ship_dates, invalid_sales, invalid_quantity,
+    )
+    if invalid_order_dates or invalid_ship_dates or invalid_sales:
+        logger.warning(
+            "Invalid rows — order dates: %s, ship dates: %s, sales: %s",
+            invalid_order_dates, invalid_ship_dates, invalid_sales,
+        )
 
     # Stop processing if critical issues exist
     if missing_values > 0:
@@ -56,8 +63,7 @@ def clean_data(df):
     df["Month Name"] = df["Order Date"].dt.month_name()
     df["Year-Month"] = df["Order Date"].dt.to_period("M")
 
-    print("\nData validation completed successfully!")
-    print("Data transformation completed successfully!")
-    print("Final Shape:", df.shape)
+    logger.info("Data validation completed successfully")
+    logger.info("Data transformation completed successfully; final shape: %s", df.shape)
 
     return df
