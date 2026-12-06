@@ -10,7 +10,7 @@
 ![Pytest](https://img.shields.io/badge/Pytest-6%20tests-0A9EDC?logo=pytest&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)
 
-[Overview](#-overview) · [Impact](#-project-impact) · [How it works](#-how-it-works) · [Workbook](#-workbook-contents) · [Quickstart](#-quickstart) · [Scheduling](#-scheduling) · [VBA](#-vba-integration) · [Logging](#-logging--failure-alerts) · [Tests](#-tests)
+[Overview](#-overview) · [Impact](#-project-impact) · [How it works](#-how-it-works) · [Workbook](#-workbook-contents) · [Quickstart](#-quickstart) · [Scheduling](#-scheduling) · [VBA](#-vba-integration) · [Logging](#-logging--failure-alerts) · [Tests](#-tests) · [Documentation](#-documentation)
 
 ---
 
@@ -269,6 +269,12 @@ Verified results:
 
 ---
 
+## 📄 Documentation
+
+- [Business Requirements Document (BRD) — Excel Report Automation (PDF)](docs/BRD-Excel-Report-Automation.pdf) — requirements, as-is and to-be process flows, functional requirements (FR-01–FR-12), user stories and acceptance criteria for this project.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **Python** — automation and data processing
@@ -289,6 +295,9 @@ excel-report-automation/
 │
 ├── Data/
 │   └── Sample - Superstore.csv
+│
+├── docs/
+│   └── BRD-Excel-Report-Automation.pdf
 │
 ├── reports/
 │
